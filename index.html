@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script
+      src="https://kit.fontawesome.com/bca354b6f0.js"
+      crossorigin="anonymous"
+    ></script>
+    <title>Ela Yuli</title>
+
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Poppins", sans-serif;
+      }
+      span {
+        color: #1e88e5;
+      }
+
+      .animated-bg {
+        background: linear-gradient(
+          135deg,
+          #f1f1e9 0%,
+          #a3c8f0 30%,
+          #a4f3a0 60%,
+          #e8a6ee 100%
+        );
+        background-size: 400% 400%;
+        animation: gradientAnimation 12s ease infinite;
+      }
+      @keyframes gradientAnimation {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+
+      @keyframes slideBounceLoop {
+        0% {
+          transform: translateX(-100%);
+        }
+        25% {
+          transform: translateX(25%);
+        }
+        35% {
+          transform: translateX(15%);
+        }
+        60% {
+          transform: translateX(100%);
+        }
+        80% {
+          transform: translateX(80%);
+        }
+        100% {
+          transform: translateX(-100%);
+        }
+      }
+      .marquee {
+        animation: slideBounceLoop 12s ease-in-out infinite;
+        white-space: nowrap;
+        display: inline-block;
+      }
+
+      @keyframes bgScroll {
+        0% {
+          background-position: -200px bottom;
+        }
+        100% {
+          background-position: 120vw bottom;
+        }
+      }
+      @keyframes cat-move-left {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-120vw);
+        }
+      }
+
+      .animate-bg-cat {
+        position: absolute;
+        bottom: 0;
+        right: -150px; 
+        width: 170px;
+        height: 140px;
+
+        background-repeat: no-repeat;
+        background-size: contain;
+        background-position: bottom;
+
+        animation: cat-move-left 18s linear infinite;
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      footer {
+        position: relative;
+        overflow: hidden;
+        background-color: #ffffff;
+      }
+      
+      .cert-item {
+        transition: all 0.3s ease-in-out;
+      }
+      .filter-btn.active {
+        background-color: #2563eb; 
+        color: white;
+        border-color: #2563eb;
+      }
+    </style>
+  </head>
+
+  <body class="bg-gradient-to-t from-blue-400 via-blue-50 to-gray-200 text-gray-900">
+    <!-- nav -->
+    <nav class="flex items-center justify-between px-6 py-4 animated-bg backdrop-blur-md shadow-md text-gray-800 sticky top-0 z-[100]">
+      <div class="flex items-center space-x-3">
+        <img src="assets/images/logo.png" alt="Logo" class="w-10 h-10" />
+        <h2 class="font-bold text-xl"><span>Ela</span> Yuli</h2>
+      </div>
+
+      <div class="text-red-500">“Always improving. New updates coming soon!”</div>
+
+      <!-- Desktop Menu -->
+      <ul id="navMenu" class="hidden md:flex space-x-6 font-semibold">
+        <li><a href="#home" class="hover:text-blue-600 hover:border-b hover:border-blue-600">Home</a></li>
+        <li><a href="#about" class="hover:text-blue-600 hover:border-b hover:border-blue-600">About</a></li>
+        <li><a href="#project" class="hover:text-blue-600 hover:border-b hover:border-blue-600">Project</a></li>
+        <li><a href="#certificate" class="hover:text-blue-600 hover:border-b hover:border-blue-600">Certificate</a></li>
+      </ul>
+      <!-- Like & Hamburger -->
+      <div class="flex items-center space-x-4">
+        <div class="flex items-center space-x-2">
+          <button id="likeBtn" class="text-red-500 text-2xl hover:scale-110 transition">❤️</button>
+          <p id="likeCount" class="font-semibold">0</p>
+        </div>
+        <button id="navToggle" class="md:hidden text-3xl focus:outline-none">☰</button>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="md:hidden hidden bg-white px-6 pb-4 font-semibold text-gray-800 shadow-md">
+      <ul class="space-y-3">
+        <li><a href="#home" class="block hover:text-blue-600 hover:border-b hover:border-blue-600">Home</a></li>
+        <li><a href="#about" class="block hover:text-blue-600 hover:border-b hover:border-blue-600">About</a></li>
+        <li><a href="#project" class="block hover:text-blue-600 hover:border-b hover:border-blue-600">Project</a></li>
+        <li><a href="#certificate" class="block hover:text-blue-600 hover:border-b hover:border-blue-600">Certificate</a></li>
+      </ul>
+    </div>
+
+    <!-- Home -->
+    <section id="home" class="py-15 px-6">
+      <div
+        class="max-w-6xl mx-auto bg-white/20 backdrop-blur-md border border-white/20 p-8 rounded-xl shadow-lg drop-shadow-[0_0_20px_rgba(0,0,0,0.5)] flex flex-col md:flex-row justify-center items-center md:items-start space-y-6 md:space-y-0 md:space-x-20"
+      >
+        <div class="w-64 h-64">
+          <img
+            src="assets/images/aa.jpeg"
+            alt="Ela Yuli Pratiwi"
+            class="w-full h-full object-cover rounded-full transition duration-300 hover:filter hover:drop-shadow-[0_0_25px_rgba(0,0,0,0.3)]"
+          />
+        </div>
+
+        <div class="text-center md:text-left m-5">
+          <h1 class="text-3xl md:text-4xl font-bold mb-3">
+            I'm <span>Ela</span> Yuli Pratiwi
+          </h1>
+          <p class="text-gray-600 mb-4 max-w-xl">
+            I'm a student at UPN Veteran Jawa Timur majoring in Informatics
+            Engineering. I love UI/UX design and learning to code. I enjoy
+            turning ideas into beautiful and functional interfaces, and I’m
+            <span>constantly improving my skills</span> in both design and programming.
+          </p>
+
+          <div class="flex flex-col items-center md:items-start space-y-3">
+            <div
+              class="flex justify-center md:justify-start space-x-6 text-2xl"
+            >
+              <a
+                href="mailto:elayulipratiwi@gmail.com?subject=Halo%20Ela"
+                class="hover:text-blue-800 transition-transform border-blue-600 hover:scale-125"
+                ><i class="fas fa-envelope"></i
+              ></a>
+              <a
+                href="https://www.linkedin.com/in/ela-yuli-pratiwi-4a5409263/"
+                class="hover:text-blue-800 transition-transform transform hover:scale-125"
+                ><i class="fab fa-linkedin"></i
+              ></a>
+              <a
+                href="https://www.instagram.com/useriousht/"
+                class="hover:text-pink-600 transition-transform transform hover:scale-125"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a
+                href="https://github.com/elayulipratiwi"
+                class="hover:text-blue-700 transition-transform transform hover:scale-125"
+                ><i class="fab fa-github"></i
+              ></a>
+            </div>
+            <a
+              href="https://wa.me/6285704487568?text=Halo%20Ela"
+              target="_blank"
+            >
+              <button
+                class="px-5 py-2 text-sm font-semibold text-blue-600 border border-blue-600 rounded-full hover:bg-blue-600 hover:text-white shadow-md hover:shadow-lg transition-all duration-300"
+              >
+                For Fast Response
+              </button>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div
+      class="overflow-hidden w-full h-12 flex items-center backdrop-blur-md rounded-md"
+    >
+      <h2 class="marquee text-2xl font-bold text-blue-600">
+        Don't worry, be happy 🎶
+      </h2>
+    </div>
+
+    <!-- About -->
+    <section id="about" class="py-20">
+      <div class="max-w-6xl mx-auto px-6">
+        <h2
+          class="text-4xl font-bold text-center text-blue-800 mb-14 tracking-wide"
+        >
+          About Me
+        </h2>
+
+        <!-- Teks dan Gambar -->
+        <div class="grid md:grid-cols-2 gap-10 items-center">
+          <p class="text-gray-800 text-md leading-relaxed mb-4 text-justify">
+            I have been actively participating in scouting activities since I
+            was in high school, and now I am continuing it in college by joining
+            the Scout Student Activity Unit (UKM). One of my biggest desires is
+            to travel and explore nature. I hope that one day,
+            <strong>I can travel even further</strong>. <br /><br />
+            <i
+              >"Waktu yang dihabiskan di antara pohon-pohon tidak pernah
+              membuang waktu." - Katrina Mayer</i
+            >
+          </p>
+
+          <!-- Stack Gambar -->
+          <div
+            class="relative flex justify-center items-center h-[540px] sm:h-[400px]"
+          >
+            <div
+              class="absolute group transition-all duration-600 -translate-x-24 sm:-translate-x-16 hover:z-50 hover:scale-110"
+            >
+              <img
+                src="assets/images/gunung.jpg"
+                alt="Hobby"
+                class="w-52 sm:w-48 h-52 sm:h-48 object-cover rounded-2xl shadow-lg drop-shadow-[0_0_20px_rgba(59,130,246,0.5)]"
+              />
+              <p
+                class="absolute -top-3 -left-3 bg-blue-600 text-white px-3 py-1 text-xs rounded-full shadow-md animate-bounce"
+              >
+                🗽 Hobby
+              </p>
+            </div>
+            <div
+              class="absolute group transition-all duration-300 hover:z-50 hover:scale-110"
+            >
+              <img
+                src="assets/images/pramuka.jpg"
+                alt="Scout"
+                class="w-52 sm:w-48 h-52 sm:h-48 object-cover rounded-2xl shadow-lg drop-shadow-[0_0_20px_rgba(234,179,8,0.5)]"
+              />
+              <p
+                class="absolute -top-3 -left-3 bg-blue-600 text-white px-3 py-1 text-xs rounded-full shadow-md animate-bounce"
+              >
+                🏕️ Scout
+              </p>
+            </div>
+            <div
+              class="absolute group transition-all translate-x-24 sm:translate-x-16 hover:z-50 hover:scale-110"
+            >
+              <img
+                src="assets/images/upn.jpg"
+                alt="College"
+                class="w-52 sm:w-48 h-52 sm:h-48 object-cover rounded-2xl shadow-lg drop-shadow-[0_0_20px_rgba(34,197,94,0.5)]"
+              />
+              <p
+                class="absolute -top-3 -left-3 bg-blue-600 text-white px-3 py-1 text-xs rounded-full shadow-md animate-bounce"
+              >
+                👩‍💻 College
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hard & Soft Skills -->
+        <div class="grid md:grid-cols-2 gap-10 mt-16">
+          <div>
+            <h4 class="text-md font-semibold text-blue-600 mb-4">
+              Hard Skills
+            </h4>
+            <ul class="space-y-2 text-gray-700 text-sm">
+              <li>
+                <i class="fas fa-check-circle text-blue-600 mr-2"></i>Proficient
+                in Figma, Canva, and UI prototyping
+              </li>
+              <li>
+                <i class="fas fa-check-circle text-blue-600 mr-2"></i>Basic
+                knowledge of HTML, CSS, and JavaScript
+              </li>
+              <li>
+                <i class="fas fa-check-circle text-blue-600 mr-2"></i>Familiar
+                with wireframing and responsive design
+              </li>
+              <li>
+                <i class="fas fa-check-circle text-blue-600 mr-2"></i>Certified
+                in Microsoft Office competency (Word, Excel, PowerPoint)
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-md font-semibold text-blue-600 mb-4">
+              Soft Skills
+            </h4>
+            <ul class="space-y-2 text-gray-700 text-sm">
+              <li>
+                <i class="fas fa-check-circle text-blue-600 mr-2"></i>High
+                attention to detail and creative thinking
+              </li>
+              <li>
+                <i class="fas fa-check-circle text-blue-600 mr-2"></i
+                >Collaborative and enjoy working in teams
+              </li>
+              <li>
+                <i class="fas fa-check-circle text-blue-600 mr-2"></i>Open to
+                feedback and eager to learn new tools
+              </li>
+              <li>
+                <i class="fas fa-check-circle text-blue-600 mr-2"></i>Proven
+                ability to multitask and adapt quickly to shifting priorities
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Button Group -->
+        <div
+          class="mt-10 flex flex-col sm:flex-row justify-center items-center gap-4"
+        >
+          <div>
+            <audio id="bg-music" src="assets/audio/music.mp3" loop></audio>
+            <button
+              id="music-btn"
+              class="inline-block px-6 py-3 text-sm font-semibold border border-blue-600 text-blue-600 animated-bg rounded-full hover:text-white transition-all duration-300"
+              onclick="toggleMusic()"
+            >
+              🎵 Play My Favorite Song
+            </button>
+          </div>
+          <div>
+            <a
+              href="https://www.youtube.com/@elayulipratiwi20"
+              class="inline-block px-6 py-3 text-sm font-semibold border border-blue-600 text-blue-600 rounded-full hover:bg-blue-600 hover:text-white transition-all duration-300"
+              >▶️ See My Video</a
+            >
+          </div>
+          <div>
+            <a
+              href="#project"
+              class="inline-block px-6 py-3 text-sm font-semibold border border-blue-600 text-blue-600 rounded-full hover:bg-blue-600 hover:text-white transition-all duration-300"
+              >Explore My Projects →</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- project -->
+    <section id="project" class="py-20 px-6 relative">
+      <div class="max-w-4xl mx-auto text-center mb-10">
+        <h2 class="text-3xl font-bold mb-4 text-blue-800">My Project</h2>
+        <p class="text-gray-700 leading-relaxed">
+          I am passionate about designing intuitive user experiences as well as
+          learning the fundamentals of programming, hopefully progressing beyond
+          just a basic understanding.
+        </p>
+      </div>
+
+      <div class="relative max-w-6xl mx-auto">
+        <!-- Tombol kiri -->
+        <button
+          id="prevBtn"
+          class="absolute left-2 sm:-left-6 top-1/3 transform -translate-y-1/2 bg-gray-300 shadow-md p-2 rounded-full z-10 hover:bg-blue-300"
+        >
+          &#8592;
+        </button>
+
+        <!-- Carousel -->
+        <div
+          id="carousel"
+          class="flex overflow-x-auto scroll-smooth space-x-6 px-6 pb-4 no-scrollbar"
+        >
+          <!-- Item -->
+          <div onclick="openProjectModal('assets/videos/matchaTime.mp4','video')"
+            class="min-w-[300px] animated-bg p-4 rounded-xl shadow-md cursor-pointer hover:scale-105 transition"
+          >
+            <video
+              src="assets/videos/matchaTime.mp4"
+              class="rounded mb-3 h-40 object-cover w-full pointer-events-none"
+              autoplay
+              loop
+              muted
+              playsinline
+            ></video>
+
+            <h3 class="text-lg font-bold text-blue-800 mb-1">
+              UI/UX Design 2025
+            </h3>
+            <p class="text-sm text-gray-600">
+              "MatchaTime" application design for Matcha Cafe.
+            </p>
+            <p class="text-sm mt-2 text-yellow-600">Tools: Figma & Canva</p>
+            <p class="text-xs text-center text-gray-600 mt-2">Just For Fun</p>
+          </div>
+          <div onclick="openProjectModal('assets/videos/hrisProject.mp4','video')"
+            class="min-w-[300px] animated-bg p-4 rounded-xl shadow-md cursor-pointer hover:scale-105 transition"
+          >
+            <video
+              src="assets/videos/hrisProject.mp4"
+              class="rounded mb-3 h-40 object-cover w-full pointer-events-none"
+              autoplay
+              loop
+              muted
+              playsinline
+            ></video>
+
+            <h3 class="text-lg font-bold text-blue-800 mb-1">
+              Design & Implementation
+            </h3>
+            <p class="text-sm text-gray-600">
+              "HRIS & Project Management" for the final internship project.
+            </p>
+            <p class="text-sm mt-2 text-yellow-600">Tools: Figma, Canva, Vs Code (Vue.js & tailwindcss)</p>
+            <p class="text-xs text-center text-gray-600 mt-2">Participant</p>
+          </div>
+          <div onclick="openProjectModal('assets/images/figma2.png','image')"
+            class="min-w-[300px] animated-bg p-4 rounded-xl shadow-md cursor-pointer hover:scale-105 transition"
+          >
+            <img
+              src="assets/images/figma2.png"
+              class="rounded mb-3 h-40 object-cover w-full"
+            />
+
+            <h3 class="text-lg font-bold text-blue-800 mb-1">
+              UI/UX Design 2025
+            </h3>
+            <p class="text-sm text-gray-600">
+              "Wearify" clothing design application (custom).
+            </p>
+            <p class="text-sm mt-2 text-yellow-600">Tools: Figma & Canva</p>
+            <p class="text-xs text-center text-gray-600 mt-2">Participant</p>
+          </div>
+          <div onclick="openProjectModal('assets/images/figma.png','image')"
+            class="min-w-[300px] animated-bg p-4 rounded-xl shadow-md cursor-pointer hover:scale-105 transition"
+          >
+            <img
+              src="assets/images/figma.png"
+              class="rounded mb-3 h-40 object-cover w-full"
+            />
+
+            <h3 class="text-lg font-bold text-blue-800 mb-1">
+              UI/UX Design 2024
+            </h3>
+            <p class="text-sm text-gray-600">
+              "SA Culinary" application design for UMKM.
+            </p>
+            <p class="text-sm mt-2 text-yellow-600">Tools: Figma & Canva</p>
+            <p class="text-xs text-center text-gray-600 mt-2">Semi Finalis</p>
+          </div>
+          <div onclick="openProjectModal('assets/images/Android.jpg','image')"
+            class="min-w-[300px] animated-bg p-4 rounded-xl shadow-md cursor-pointer hover:scale-105 transition"
+          >
+            <img
+              src="assets/images/Android.jpg"
+              class="rounded mb-3 h-40 object-cover w-full"
+            />
+
+            <h3 class="text-lg font-bold text-blue-800 mb-1">
+              Task Project
+            </h3>
+            <p class="text-sm text-gray-600">
+              Android application for reporting and delivering village letters.
+            </p>
+            <p class="text-sm mt-2 text-yellow-600">Tools: Android Studio</p>
+            <p class="text-xs text-center text-gray-600 mt-2">EAS Tasks</p>
+          </div>
+          <div onclick="openProjectModal('assets/images/laravel.jpg','image')"
+            class="min-w-[300px] animated-bg p-4 rounded-xl shadow-md cursor-pointer hover:scale-105 transition"
+          >
+            <img
+              src="assets/images/laravel.jpg"
+              class="rounded mb-3 h-40 object-cover w-full"
+            />
+
+            <h3 class="text-lg font-bold text-blue-800 mb-1">
+              Task Project
+            </h3>
+            <p class="text-sm text-gray-600">
+              Camping Equipment Rental Website "Gear Rent" built with Laravel 12.
+            </p>
+            <p class="text-sm mt-2 text-yellow-600">Tools: Figma & Vs Code</p>
+            <p class="text-xs text-center text-gray-600 mt-2">EAS Task</p>
+          </div>
+          <div onclick="openProjectModal('assets/images/wa-bot.png','image')"
+            class="min-w-[300px] animated-bg p-4 rounded-xl shadow-md cursor-pointer hover:scale-105 transition"
+          >
+            <img
+              src="assets/images/wa-bot.png"
+              class="rounded mb-3 h-40 object-cover w-full"
+            />
+
+            <h3 class="text-lg font-bold text-blue-800 mb-1">
+              WhatsApp Bot
+            </h3>
+            <p class="text-sm text-gray-600">
+              Bot WhatsApp untuk merespons pesan secara otomatis.
+            </p>
+            <p class="text-sm mt-2 text-yellow-600">Tools: Vs Code</p>
+            <p class="text-xs text-center text-gray-600 mt-2">Just For Fun</p>
+          </div>
+          <div onclick="openProjectModal('assets/images/raptor.jpg','image')"
+            class="min-w-[300px] animated-bg p-4 rounded-xl shadow-md cursor-pointer hover:scale-105 transition"
+          >
+            <img
+              src="assets/images/raptor.jpg"
+              class="rounded mb-3 h-40 object-cover w-full"
+            />
+
+            <h3 class="text-lg font-bold text-blue-800 mb-1">
+              Flame Shoot
+            </h3>
+            <p class="text-sm text-gray-600">
+              Mendesain alur logika permainan sederhana dengan konsep menembak api ke target.
+            </p>
+            <p class="text-sm mt-2 text-yellow-600">Tools: Raptor & Canva</p>
+            <p class="text-xs text-center text-gray-600 mt-2">EAS Task</p>
+          </div>
+        </div>
+
+        <!-- Tombol kanan -->
+        <button
+          id="nextBtn"
+          class="absolute right-2 sm:-right-6 top-1/3 transform -translate-y-1/2 bg-gray-300 shadow-md p-2 rounded-full z-10 hover:bg-blue-300"
+        >
+          &#8594;
+        </button>
+
+        <!-- Sertifikat -->
+        <h2
+          id="certificate"
+          class="text-3xl text-center font-bold mt-20 mb-6 text-blue-800"
+        >
+          Certificate & Training
+        </h2>
+
+        <!-- FILTER BUTTONS -->
+        <div class="flex flex-wrap justify-center gap-2 mb-8 px-4">
+          <button 
+            onclick="filterSelection('all', this)" 
+            class="filter-btn active px-4 py-2 rounded-full border border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white transition-all text-sm font-medium"
+          >
+            Semua
+          </button>
+          <button 
+            onclick="filterSelection('webinar', this)" 
+            class="filter-btn px-4 py-2 rounded-full border border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white transition-all text-sm font-medium"
+          >
+            Webinar
+          </button>
+          <button 
+            onclick="filterSelection('pelatihan', this)" 
+            class="filter-btn px-4 py-2 rounded-full border border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white transition-all text-sm font-medium"
+          >
+            Pelatihan
+          </button>
+          <button 
+            onclick="filterSelection('rekakerja', this)" 
+            class="filter-btn px-4 py-2 rounded-full border border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white transition-all text-sm font-medium"
+          >
+            Reka Kerja/Divisi
+          </button>
+          <button 
+            onclick="filterSelection('lain-lain', this)" 
+            class="filter-btn px-4 py-2 rounded-full border border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white transition-all text-sm font-medium"
+          >
+            Lain-lain
+          </button>
+        </div>
+
+        <div
+          id="certGrid"
+          class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 justify-items-center px-4"
+        >
+          <!-- Item sertifikat: Lain-lain (Kompetisi) -->
+          <div
+            onclick="openModal('assets/certificates/uiux.png')"
+            class="cert-item group relative w-full max-w-xs h-24 cursor-pointer border border-blue-600 bg-white/10 backdrop-blur-sm rounded-xl overflow-hidden flex items-center justify-center text-center px-4 transition duration-300"
+            data-category="lain-lain"
+          >
+            <div
+              class="absolute inset-0 bg-blue-500 transform scale-x-0 origin-left transition-transform duration-500 ease-in-out group-hover:scale-x-100 z-0"
+            ></div>
+            <p
+              class="relative z-10 text-sm font-semibold text-blue-800 group-hover:text-white transition-colors duration-300"
+            >
+              UI/UX Design Competition
+            </p>
+          </div>
+
+          <!-- Item sertifikat: Webinar -->
+          <div
+            onclick="openModal('assets/certificates/sinauCoding.jpg')"
+            class="cert-item group relative w-full max-w-xs h-24 cursor-pointer border border-blue-600 bg-white/10 backdrop-blur-sm rounded-xl overflow-hidden flex items-center justify-center text-center px-4 transition duration-300"
+            data-category="webinar"
+          >
+            <div
+              class="absolute inset-0 bg-blue-500 transform scale-x-0 origin-left transition-transform duration-500 ease-in-out group-hover:scale-x-100 z-0"
+            ></div>
+            <p
+              class="relative z-10 text-sm font-semibold text-blue-800 group-hover:text-white transition-colors duration-300"
+            >
+              Webinar Sinau Coding Academi
+            </p>
+          </div>
+
+          <!-- Item sertifikat: Webinar -->
+          <div
+            onclick="openModal('assets/certificates/eduwork.jpg')"
+            class="cert-item group relative w-full max-w-xs h-24 cursor-pointer border border-blue-600 bg-white/10 backdrop-blur-sm rounded-xl overflow-hidden flex items-center justify-center text-center px-4 transition duration-300"
+            data-category="webinar"
+          >
+            <div
+              class="absolute inset-0 bg-blue-500 transform scale-x-0 origin-left transition-transform duration-500 ease-in-out group-hover:scale-x-100 z-0"
+            ></div>
+            <p
+              class="relative z-10 text-sm font-semibold text-blue-800 group-hover:text-white transition-colors duration-300"
+            >
+              Webinar: Website Development di Era AI
+            </p>
+          </div>
+
+          <!-- Item sertifikat: Pelatihan -->
+          <div
+            onclick="openModal('assets/certificates/trainingPubSpeak.png')"
+            class="cert-item group relative w-full max-w-xs h-24 cursor-pointer border border-blue-600 bg-white/10 backdrop-blur-sm rounded-xl overflow-hidden flex items-center justify-center text-center px-4 transition duration-300"
+            data-category="pelatihan"
+          >
+            <div
+              class="absolute inset-0 bg-blue-500 transform scale-x-0 origin-left transition-transform duration-500 ease-in-out group-hover:scale-x-100 z-0"
+            ></div>
+            <p
+              class="relative z-10 text-sm font-semibold text-blue-800 group-hover:text-white transition-colors duration-300"
+            >
+              Training Public Speaking
+            </p>
+          </div>
+
+          <!-- Item sertifikat: Pelatihan -->
+          <div
+            onclick="openModal('assets/certificates/microsoftOffice.jpeg')"
+            class="cert-item group relative w-full max-w-xs h-24 cursor-pointer border border-blue-600 bg-white/10 backdrop-blur-sm rounded-xl overflow-hidden flex items-center justify-center text-center px-4 transition duration-300"
+            data-category="pelatihan"
+          >
+            <div
+              class="absolute inset-0 bg-blue-500 transform scale-x-0 origin-left transition-transform duration-500 ease-in-out group-hover:scale-x-100 z-0"
+            ></div>
+            <p
+              class="relative z-10 text-sm font-semibold text-blue-800 group-hover:text-white transition-colors duration-300"
+            >
+              Microsoft Office Competency
+            </p>
+          </div>
+          
+          <!-- Item sertifikat: Reka Kerja/Divisi -->
+          <div
+            onclick="openModal('assets/certificates/pddHut.jpg')"
+            class="cert-item group relative w-full max-w-xs h-24 cursor-pointer border border-blue-600 bg-white/10 backdrop-blur-sm rounded-xl overflow-hidden flex items-center justify-center text-center px-4 transition duration-300"
+            data-category="rekakerja"
+          >
+            <div
+              class="absolute inset-0 bg-blue-500 transform scale-x-0 origin-left transition-transform duration-500 ease-in-out group-hover:scale-x-100 z-0"
+            ></div>
+            <p
+              class="relative z-10 text-sm font-semibold text-blue-800 group-hover:text-white transition-colors duration-300"
+            >
+              Anggota Divisi Desain UKM Pramuka UPNVJT
+            </p>
+          </div>
+        </div>
+
+        <!-- Modal Sertifikat -->
+        <div
+          id="certModal"
+          class="fixed inset-0 bg-black/80 flex items-center justify-center z-101 hidden"
+        >
+          <div
+            id="modalContent"
+            class="relative w-full h-full flex items-center justify-center p-4"
+          >
+            <button
+              onclick="closeModal()"
+              class="absolute top-4 right-6 text-white text-3xl font-bold hover:text-red-500 z-101"
+            >
+              &times;
+            </button>
+            <img
+              id="certImage"
+              src=""
+              alt="Certificate"
+              class="max-h-[90vh] max-w-[90vw] object-contain rounded shadow-lg"
+            />
+          </div>
+        </div>
+
+        <!-- Modal Project (Image / Video) -->
+        <div
+          id="projectModal"
+          class="fixed inset-0 bg-black/80 flex items-center justify-center z-[110] hidden"
+        >
+          <div class="relative max-w-5xl w-full p-4 flex justify-center items-center">
+            <button
+              onclick="closeProjectModal()"
+              class="absolute top-4 right-6 text-white text-3xl font-bold hover:text-red-500 z-101"
+            >
+              &times;
+            </button>
+
+            <!-- IMAGE -->
+            <img
+              id="projectImage"
+              class="hidden max-h-[90vh] max-w-[90vw] object-contain rounded-lg shadow-lg"
+            />
+
+            <!-- VIDEO -->
+            <video
+              id="projectVideo"
+              class="hidden max-h-[90vh] max-w-[90vw] rounded-lg shadow-lg"
+              controls
+              autoplay
+            ></video>
+          </div>
+        </div>
+
+
+        <script>
+          const modal = document.getElementById("certModal");
+          const modalContent = document.getElementById("modalContent");
+          const certImage = document.getElementById("certImage");
+
+          function openModal(imageSrc) {
+            certImage.src = imageSrc;
+            modal.classList.remove("hidden");
+          }
+
+          function closeModal() {
+            modal.classList.add("hidden");
+            certImage.src = "";
+          }
+
+          modal.addEventListener("click", function (e) {
+            if (!modalContent.contains(e.target)) {
+              closeModal();
+            }
+          });
+        </script>
+
+        <script>
+          const projectModal = document.getElementById("projectModal");
+          const projectImage = document.getElementById("projectImage");
+          const projectVideo = document.getElementById("projectVideo");
+
+          function openProjectModal(src, type) {
+            projectModal.classList.remove("hidden");
+
+            if (type === "image") {
+              projectVideo.pause();
+              projectVideo.classList.add("hidden");
+
+              projectImage.src = src;
+              projectImage.classList.remove("hidden");
+            }
+
+            if (type === "video") {
+              projectImage.classList.add("hidden");
+
+              projectVideo.src = src;
+              projectVideo.classList.remove("hidden");
+              projectVideo.play();
+            }
+          }
+
+          function closeProjectModal() {
+            projectModal.classList.add("hidden");
+
+            projectVideo.pause();
+            projectVideo.src = "";
+            projectImage.src = "";
+          }
+
+          projectModal.addEventListener("click", function (e) {
+            if (e.target === projectModal) {
+              closeProjectModal();
+            }
+          });
+        </script>
+
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative py-6 text-sm">
+      <div class="relative z-10 flex justify-center items-center">
+        <p class="text-center">
+          Click ❤️ on the top right if you like my site, Thankyou!<br /><br />©
+          2025 by Ela Yuli. All rights reserved.
+        </p>
+      </div>
+      <div
+        class="animate-bg-cat"
+        style="background-image: url('assets/videos/gif.gif')"
+      ></div>
+    </footer>
+
+    <script>
+      const navToggle = document.getElementById("navToggle");
+      const mobileMenu = document.getElementById("mobileMenu");
+
+      navToggle.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+
+      function filterSelection(category, btnElement) {
+        const items = document.getElementsByClassName("cert-item");
+        
+        const buttons = document.getElementsByClassName("filter-btn");
+        for (let i = 0; i < buttons.length; i++) {
+          buttons[i].classList.remove("active");
+        }
+        btnElement.classList.add("active");
+
+        if (category === "all") {
+          for (let i = 0; i < items.length; i++) {
+            items[i].classList.remove("hidden");
+          }
+        } else {
+          for (let i = 0; i < items.length; i++) {
+            const itemCategory = items[i].getAttribute("data-category");
+            if (itemCategory === category) {
+              items[i].classList.remove("hidden");
+            } else {
+              items[i].classList.add("hidden");
+            }
+          }
+        }
+      }
+    </script>
+
+    <script>
+      const music = document.getElementById("bg-music");
+      const musicBtn = document.getElementById("music-btn");
+      let isPlaying = true;
+
+      function toggleMusic() {
+        if (isPlaying) {
+          music.pause();
+          musicBtn.classList.remove("bg-blue-600", "text-white");
+          musicBtn.classList.add("bg-transparent", "text-blue-600");
+        } else {
+          music.play();
+          musicBtn.classList.remove("bg-transparent", "text-blue-600");
+          musicBtn.classList.add("bg-blue-600", "text-white");
+        }
+        isPlaying = !isPlaying;
+      }
+
+      window.addEventListener("DOMContentLoaded", () => {
+        isPlaying = false;
+        musicBtn.classList.remove("bg-blue-600", "text-white");
+        musicBtn.classList.add("bg-transparent", "text-blue-600");
+      });
+    </script>
+
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+      import {
+        getDatabase,
+        ref,
+        get,
+        set,
+        onValue,
+      } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-database.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyCsB_UmvGBY_vOmBSXCWx-Zc3_J7EkiWjk",
+        authDomain: "portofolio-ela.firebaseapp.com",
+        databaseURL:
+          "https://portofolio-ela-default-rtdb.asia-southeast1.firebasedatabase.app",
+        projectId: "portofolio-ela",
+        storageBucket: "portofolio-ela.firebasestorage.app",
+        messagingSenderId: "43138905577",
+        appId: "1:43138905577:web:2b1d4ab3ffb56036d3c778",
+        measurementId: "G-5GJVELJLJG",
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const db = getDatabase(app);
+
+      const likeRef = ref(db, "likeCount");
+      const likeBtn = document.getElementById("likeBtn");
+      const likeCount = document.getElementById("likeCount");
+
+      onValue(likeRef, (snapshot) => {
+        const count = snapshot.val() || 0;
+        likeCount.textContent = count;
+      });
+
+      likeBtn.addEventListener("click", async () => {
+        if (localStorage.getItem("hasLiked") === "true") {
+          alert("Kamu sudah memberikan like, Terimakasih likenya ❤️.");
+          return;
+        }
+
+        const snapshot = await get(likeRef);
+        const currentCount = snapshot.exists() ? snapshot.val() : 0;
+        const newCount = currentCount + 1;
+        await set(likeRef, newCount);
+
+        localStorage.setItem("hasLiked", "true");
+      });
+
+      const carousel = document.getElementById("carousel");
+      const nextBtn = document.getElementById("nextBtn");
+      const prevBtn = document.getElementById("prevBtn");
+
+      nextBtn.addEventListener("click", () => {
+        carousel.scrollBy({ left: 320, behavior: "smooth" });
+      });
+
+      prevBtn.addEventListener("click", () => {
+        carousel.scrollBy({ left: -320, behavior: "smooth" });
+      });
+    </script>
+  </body>
+</html>
